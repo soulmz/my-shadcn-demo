@@ -1,0 +1,112 @@
+React + shadcn/ui 后台管理系统最佳实践
+基于你当前项目的架构，以下是实战建议：
+---
+1. 目录结构（Feature-based）
+src/
+├── components/          # 通用 UI 组件
+│   ├── ui/              # shadcn/ui 基础组件
+│   └── common/          # 业务通用组件（表格、表单封装）
+├── features/            # 业务功能模块
+│   ├── auth/            # 认证
+│   ├── dashboard/       # 仪表盘
+│   ├── users/           # 用户管理
+│   └── [feature]/       # 每个功能独立
+│       ├── components/  # 功能专属组件
+│       ├── hooks/       # 功能专属 hooks
+│       ├── api/         # API 请求
+│       ├── types/       # 类型定义
+│       └── index.tsx    # 入口
+├── hooks/               # 全局 hooks
+├── lib/                 # 工具函数
+├── stores/              # 全局状态（Zustand）
+├── context/             # React Context
+├── routes/              # 路由配置
+└── styles/              # 全局样式
+---
+2. 技术栈推荐
+| 类别 | 推荐方案 | 说明 |
+|------|----------|------|
+| 路由 | TanStack Router | 类型安全、预加载 |
+| 数据获取 | TanStack Query | 缓存、乐观更新 |
+| 状态管理 | Zustand | 轻量、简单 |
+| 表单 | React Hook Form + Zod | 类型安全验证 |
+| 表格 | TanStack Table | 功能强大、可定制 |
+| UI | shadcn/ui + Tailwind | 可定制、无依赖锁定 |
+| HTTP | Axios | 拦截器、错误处理 |
+---
+3. 关键实践
+API 层封装
+// features/users/api/users.ts
+export const usersApi = {
+  getAll: () => axios.get<User[]>('/api/users'),
+  getById: (id: string) => axios.get<User>(`/api/users/${id}`),
+  create: (data: CreateUserDto) => axios.post('/api/users', data),
+  update: (id: string, data: UpdateUserDto) => axios.put(`/api/users/${id}`, data),
+  delete: (id: string) => axios.delete(`/api/users/${id}`),
+}
+配合 TanStack Query
+// features/users/hooks/use-users.ts
+export function useUsers() {
+  return useQuery({
+    queryKey: ['users'],
+    queryFn: usersApi.getAll,
+  })
+}
+export function useCreateUser() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: usersApi.create,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['users'] }),
+  })
+}
+表单 + Zod 验证
+const userSchema = z.object({
+  name: z.string().min(2, '至少 2 个字符'),
+  email: z.string().email('邮箱格式错误'),
+  role: z.enum(['admin', 'user']),
+})
+type UserFormData = z.infer<typeof userSchema>
+---
+4. 权限控制
+// 路由级别
+export const Route = createFileRoute('/_authenticated/admin')({
+  beforeLoad: ({ context }) => {
+    if (context.user?.role !== 'admin') {
+      throw redirect({ to: '/forbidden' })
+    }
+  },
+})
+// 组件级别
+<PermissionGuard permission="users:delete">
+  <DeleteButton />
+</PermissionGuard>
+---
+5. 错误边界
+// 全局错误边界
+<ErrorBoundary fallback={<GeneralError />}>
+  <RouterProvider router={router} />
+</ErrorBoundary>
+// 路由级别（TanStack Router 内置）
+export const Route = createFileRoute('/users')({
+  errorComponent: ({ error }) => <ErrorPage error={error} />,
+})
+---
+6. 环境配置
+# .env.development
+VITE_API_BASE_URL=http://localhost:3000/api
+# .env.production
+VITE_API_BASE_URL=https://api.example.com
+---
+7. 你当前项目已具备的优势
+- Feature-based 架构
+- TanStack Router + Query 集成
+- 全局错误处理（401/500）
+- Zustand 状态管理
+- shadcn/ui 组件库
+- 主题/字体/RTL 支持
+建议补充：
+1. 添加 API 层抽象（目前 mock 数据较多）
+2. 添加权限系统
+3. 添加单元测试（Vitest）
+4. 添加 E2E 测试（Playwright）
+需要我帮你实现其中某个部分吗？

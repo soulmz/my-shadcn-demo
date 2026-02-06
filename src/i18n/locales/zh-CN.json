@@ -1,0 +1,64 @@
+{
+  "common": {
+    "settings": "设置",
+    "theme": "主题",
+    "language": "语言",
+    "radius": "圆角",
+    "contentWidth": "内容宽度",
+    "font": "字体"
+  },
+  "theme": {
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "language": {
+    "en": "英文",
+    "zh-CN": "中文"
+  },
+  "radius": {
+    "none": "无",
+    "small": "小",
+    "medium": "中",
+    "large": "大",
+    "full": "最大"
+  },
+  "contentWidth": {
+    "compact": "紧凑",
+    "standard": "标准",
+    "wide": "宽屏"
+  },
+  "sidebar": {
+    "general": "通用",
+    "dashboard": "仪表盘",
+    "tasks": "任务",
+    "apps": "应用",
+    "chats": "消息",
+    "users": "用户",
+    "pages": "页面",
+    "auth": "认证",
+    "signIn": "登录",
+    "signUp": "注册",
+    "forgotPassword": "忘记密码",
+    "errors": "错误页",
+    "unauthorized": "未授权",
+    "forbidden": "禁止访问",
+    "notFound": "页面未找到",
+    "internalServerError": "服务器错误",
+    "maintenanceError": "维护中",
+    "other": "其他",
+    "settings": "设置",
+    "profile": "个人资料",
+    "account": "账户",
+    "appearance": "外观",
+    "notifications": "通知",
+    "display": "显示",
+    "helpCenter": "帮助中心"
+  },
+  "header": {
+    "search": "搜索...",
+    "notifications": "通知",
+    "userMenu": "用户菜单",
+    "logout": "退出登录"
+  }
+}

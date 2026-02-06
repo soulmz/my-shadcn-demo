@@ -1,0 +1,64 @@
+{
+  "common": {
+    "settings": "Settings",
+    "theme": "Theme",
+    "language": "Language",
+    "radius": "Radius",
+    "contentWidth": "Content Width",
+    "font": "Font"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "en": "English",
+    "zh-CN": "Chinese"
+  },
+  "radius": {
+    "none": "None",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "full": "Full"
+  },
+  "contentWidth": {
+    "compact": "Compact",
+    "standard": "Standard",
+    "wide": "Wide"
+  },
+  "sidebar": {
+    "general": "General",
+    "dashboard": "Dashboard",
+    "tasks": "Tasks",
+    "apps": "Apps",
+    "chats": "Chats",
+    "users": "Users",
+    "pages": "Pages",
+    "auth": "Auth",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "forgotPassword": "Forgot Password",
+    "errors": "Errors",
+    "unauthorized": "Unauthorized",
+    "forbidden": "Forbidden",
+    "notFound": "Not Found",
+    "internalServerError": "Internal Server Error",
+    "maintenanceError": "Maintenance Error",
+    "other": "Other",
+    "settings": "Settings",
+    "profile": "Profile",
+    "account": "Account",
+    "appearance": "Appearance",
+    "notifications": "Notifications",
+    "display": "Display",
+    "helpCenter": "Help Center"
+  },
+  "header": {
+    "search": "Search...",
+    "notifications": "Notifications",
+    "userMenu": "User Menu",
+    "logout": "Logout"
+  }
+}
